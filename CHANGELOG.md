@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Fixed: **Apply Fix** and **Preview Diff** in the rating card did nothing on Windows, or when the
+  path had spaces or special characters, and said that the code had changed.
+
 ## 1.0.1
 
 - Screenshots on the extension's page, and a link to the source code.

@@ -107,6 +107,19 @@ describe("command arguments", () => {
     expect(readTarget([{ uri, lineNumber: 2 }])).toEqual({ document, lineNumber: 2 });
   });
 
+  it.each([
+    ["a Windows path", "file:///c%3A/Users/omar/test.py"],
+    ["special characters", "file:///home/C%23%20code%20100%25/%D8%B9.py"],
+  ])("finds the file from the card's link with %s", (_name, path) => {
+    const special = { uri: new (vscode.Uri as unknown as new (text: string) => vscode.Uri)(path), lineCount: 3 };
+    textDocuments.push(special);
+    const link = createCard(BUG, CODE, [path, 2]).value.match(/command:chesscode\.applyFix\?([^)]*)/)![1]!;
+    // VS Code decodes the link twice before it reads the arguments.
+    const args = JSON.parse(decodeURIComponent(decodeURIComponent(link))) as unknown[];
+    expect(readTarget(args)).toEqual({ document: special, lineNumber: 2 });
+    expect(readTarget([path, 2])).toEqual({ document: special, lineNumber: 2 });
+  });
+
   it.each<[string, unknown[]]>([
     ["nothing", []],
     ["a file that isn't open", ["file:///etc/passwd", 1]],

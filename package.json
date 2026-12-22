@@ -2,7 +2,7 @@
   "name": "chesscode-review-vscode",
   "displayName": "ChessCode Review for VS Code",
   "description": "Rates each line of your C++, Java or Python like a move in a chess game review, and suggests fixes. Works offline, with no account or API key.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "OmarMallah",
   "repository": {
     "type": "git",

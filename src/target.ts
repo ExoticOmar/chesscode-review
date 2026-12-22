@@ -17,6 +17,15 @@ export function readTarget(args: unknown[]): { document: vscode.TextDocument; li
   const target = TargetSchema.safeParse(gutter.success ? [gutter.data.uri.toString(), gutter.data.lineNumber] : args);
   if (!target.success) return;
   const [uri, lineNumber] = target.data;
-  const document = vscode.workspace.textDocuments.find((d) => d.uri.toString() === uri);
+  const document = vscode.workspace.textDocuments.find((d) => isSameFile(d, uri));
   return document && lineNumber <= document.lineCount ? { document, lineNumber } : undefined;
+}
+
+/**
+ * VS Code decodes the arguments of a link in the card once more than those of other commands. So the "c%3A" in a
+ * Windows path arrives as "c:", and a space as a space. Both forms mean the same file.
+ */
+function isSameFile(document: vscode.TextDocument, uri: string): boolean {
+  const exact = document.uri.toString();
+  return uri === exact || uri === decodeURIComponent(exact);
 }
