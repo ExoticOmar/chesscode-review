@@ -1,0 +1,257 @@
+{
+  "name": "chesscode-review",
+  "displayName": "ChessCode Review",
+  "description": "Rates each line of your C++, Java or Python like a move in a chess game review, and suggests fixes. Works offline, with no account or API key.",
+  "version": "1.0.1",
+  "publisher": "OmarMallah",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ExoticOmar/chesscode-review.git"
+  },
+  "license": "MIT",
+  "pricing": "Free",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Education",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "competitive programming",
+    "code review",
+    "complexity",
+    "time limit",
+    "tle",
+    "codeforces",
+    "leetcode",
+    "chess",
+    "c++",
+    "java",
+    "python"
+  ],
+  "icon": "media/icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:cpp",
+    "onLanguage:java",
+    "onLanguage:python"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "chesscode",
+          "title": "ChessCode Review",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "chesscode": [
+        {
+          "id": "chesscode.panel",
+          "name": "Post-Mortem",
+          "type": "webview",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "chesscode.checkFile",
+        "title": "Check This File",
+        "category": "ChessCode"
+      },
+      {
+        "command": "chesscode.deepReview",
+        "title": "Run AI Deep Review",
+        "category": "ChessCode"
+      },
+      {
+        "command": "chesscode.chooseAiSource",
+        "title": "Choose AI Source",
+        "category": "ChessCode"
+      },
+      {
+        "command": "chesscode.setApiKey",
+        "title": "Set Claude API Key",
+        "category": "ChessCode"
+      },
+      {
+        "command": "chesscode.removeApiKey",
+        "title": "Remove Claude API Key",
+        "category": "ChessCode"
+      },
+      {
+        "command": "chesscode.showFix",
+        "title": "Show Rating Card",
+        "category": "ChessCode"
+      },
+      {
+        "command": "chesscode.previewFix",
+        "title": "Preview Fix",
+        "category": "ChessCode"
+      },
+      {
+        "command": "chesscode.applyFix",
+        "title": "Apply Suggested Fix",
+        "category": "ChessCode"
+      },
+      {
+        "command": "chesscode.applyPreview",
+        "title": "Apply Suggested Fix",
+        "category": "ChessCode",
+        "icon": "$(check)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "chesscode.checkFile",
+          "when": "editorLangId =~ /^(cpp|java|python)$/"
+        },
+        {
+          "command": "chesscode.deepReview",
+          "when": "editorLangId =~ /^(cpp|java|python)$/"
+        },
+        {
+          "command": "chesscode.showFix",
+          "when": "false"
+        },
+        {
+          "command": "chesscode.previewFix",
+          "when": "false"
+        },
+        {
+          "command": "chesscode.applyFix",
+          "when": "false"
+        },
+        {
+          "command": "chesscode.applyPreview",
+          "when": "false"
+        }
+      ],
+      "editor/lineNumber/context": [
+        {
+          "command": "chesscode.showFix",
+          "group": "navigation",
+          "when": "editorLangId =~ /^(cpp|java|python)$/ && resourceScheme != chesscode-fix"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "chesscode.applyPreview",
+          "group": "navigation",
+          "when": "resourceScheme == chesscode-fix"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ChessCode Review",
+      "properties": {
+        "chesscode.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Rate C++, Java and Python files."
+        },
+        "chesscode.checkOn": {
+          "type": "string",
+          "enum": [
+            "type",
+            "save"
+          ],
+          "enumDescriptions": [
+            "Check shortly after you stop typing.",
+            "Check only when you save."
+          ],
+          "default": "type",
+          "description": "When to run the local checks."
+        },
+        "chesscode.goodBadges": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also show badges for OK, Clean and Optimal lines."
+        },
+        "chesscode.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the links Show Fix, Preview Fix and Apply Suggested Fix above lines with a problem."
+        },
+        "chesscode.ai.enabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "markdownDescription": "Allow the optional AI review. It runs only when you ask for it. `#chesscode.ai.source#` says who does it."
+        },
+        "chesscode.ai.source": {
+          "type": "string",
+          "enum": [
+            "copilot",
+            "ollama",
+            "claude"
+          ],
+          "enumItemLabels": [
+            "GitHub Copilot",
+            "Ollama",
+            "Claude"
+          ],
+          "enumDescriptions": [
+            "The Copilot you are signed in to in VS Code. No key. Uses your plan's monthly AI credits.",
+            "A free model on this computer. No key and no account.",
+            "Your own Claude API key, billed per review. Add it with the command ChessCode: Set Claude API Key."
+          ],
+          "default": "copilot",
+          "scope": "application",
+          "description": "Who does the AI review."
+        },
+        "chesscode.ai.ollamaModel": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "The Ollama model, such as `qwen3:8b`. Leave it empty to use one that is installed."
+        },
+        "chesscode.ai.model": {
+          "type": "string",
+          "default": "claude-sonnet-5-6",
+          "scope": "application",
+          "markdownDescription": "The Claude model, used only when the source is Claude. `claude-haiku-5-5` is cheaper and `claude-opus-5-6` is stronger."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && tsx scripts/build.mts",
+    "compile": "npm run build",
+    "test": "vitest run",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tree-sitter-cpp": "^0.23.4",
+    "tree-sitter-java": "^0.23.5",
+    "tree-sitter-python": "^0.25.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "web-tree-sitter": "^0.27.3",
+    "zod": "^4.6.7"
+  }
+}

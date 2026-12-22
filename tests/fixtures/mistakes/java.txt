@@ -1,0 +1,261 @@
+Same format as cpp.txt.
+=== 5 Bug crash | division by a zero int
+class Main {
+    public static void main(String[] args) {
+        int a = 5;
+        int b = 0;
+        System.out.println(a / b);
+    }
+}
+=== 5 Warning prints:Infinity | division by a zero double
+class Main {
+    public static void main(String[] args) {
+        double x = 0.5;
+        double y = 0;
+        double z = x / y;
+        System.out.println(z);
+    }
+}
+=== 4 Warning prints:2.0 | whole number division stored in a double
+class Main {
+    public static void main(String[] args) {
+        int sum = 5, count = 2;
+        double average = sum / count;
+        System.out.println(average);
+    }
+}
+=== 5 Warning prints:different | two strings with ==
+class Main {
+    public static void main(String[] args) {
+        String a = "hi";
+        String b = new StringBuilder("hi").toString();
+        if (a == b) System.out.println("same");
+        else System.out.println("different");
+    }
+}
+=== 6 Bug crash | loop one past an array
+class Main {
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3};
+        int sum = 0;
+        for (int i = 0; i <= a.length; i++) {
+            sum += a[i];
+        }
+        System.out.println(sum);
+    }
+}
+=== 5 Bug crash | next item on the last pass
+class Main {
+    public static void main(String[] args) {
+        int[] a = new int[5];
+        for (int i = 0; i < a.length; i++) {
+            if (a[i] > a[i + 1]) System.out.println(i);
+        }
+    }
+}
+=== 5 Bug crash | charAt past the end
+class Main {
+    public static void main(String[] args) {
+        String s = "abc";
+        for (int i = 0; i <= s.length(); i++) {
+            System.out.print(s.charAt(i));
+        }
+    }
+}
+=== 3 Bug nocompile | variable without a value
+class Main {
+    public static void main(String[] args) {
+        int sum;
+        for (int i = 0; i < 3; i++) sum += i;
+        System.out.println(sum);
+    }
+}
+=== 2 Bug nocompile | missing return
+class Main {
+    static int sign(int x) {
+        if (x > 0) return 1;
+        if (x < 0) return -1;
+    }
+    public static void main(String[] args) {
+        System.out.println(sign(0));
+    }
+}
+=== 4 Warning prints:hello | ignored result of toUpperCase
+class Main {
+    public static void main(String[] args) {
+        String s = "hello";
+        s.toUpperCase();
+        System.out.println(s);
+    }
+}
+=== 4 Bug nocompile | assignment in an if
+class Main {
+    public static void main(String[] args) {
+        int x = 1;
+        if (x = 5) System.out.println("big");
+    }
+}
+=== 5 Bug crash | null object
+class Main {
+    public static void main(String[] args) {
+        String s = null;
+
+        System.out.println(s.length());
+    }
+}
+=== 3 Bug nocompile | missing import
+class Main {
+    public static void main(String[] args) {
+        ArrayList<Integer> a = new ArrayList<>();
+        a.add(1);
+    }
+}
+=== 4 Bug nocompile | method that isn't static
+class Main {
+    int twice(int x) { return 2 * x; }
+    public static void main(String[] args) {
+        System.out.println(twice(4));
+    }
+}
+=== 4 Bug nocompile | field that isn't static
+class Main {
+    int total = 0;
+    public static void main(String[] args) {
+        total = 5;
+        System.out.println("x");
+    }
+}
+=== 5 Bug hang | loop variable never changes
+class Main {
+    public static void main(String[] args) {
+        int i = 0;
+        long s = 0;
+        while (i < 5) {
+            s++;
+        }
+        System.out.println(i);
+    }
+}
+=== 6 Bug crash | removing while looping
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        List<Integer> a = new ArrayList<>(List.of(1, 2, 3, 4));
+        // removes even numbers
+        for (Integer x : a) {
+            if (x % 2 == 0) a.remove(x);
+        }
+    }
+}
+=== 5 Warning prints:onetwo | missing break in a switch
+class Main {
+    public static void main(String[] args) {
+        int day = 1;
+        switch (day) {
+            case 1: System.out.print("one");
+            case 2: System.out.print("two"); break;
+            default: System.out.print("other");
+        }
+    }
+}
+=== 3 Bug nocompile | number too large for an int
+class Main {
+    public static void main(String[] args) {
+        long x = 3000000000;
+        System.out.println(x);
+    }
+}
+=== 4 Warning prints:1410065408 | product too large for an int
+class Main {
+    public static void main(String[] args) {
+
+        long x = 100000 * 100000;
+        System.out.println(x);
+    }
+}
+=== 3 Bug nocompile | decimal in an int
+class Main {
+    public static void main(String[] args) {
+        int x = 3.7;
+        System.out.println(x);
+    }
+}
+=== 3 Bug nocompile | lowercase string type
+class Main {
+    public static void main(String[] args) {
+        string s = "a";
+        System.out.println(s);
+    }
+}
+=== 4 Bug nocompile | length() of an array
+class Main {
+    public static void main(String[] args) {
+        int[] a = {1, 2};
+        System.out.println(a.length());
+    }
+}
+=== 5 Bug nocompile | length of a String
+class Main {
+    public static void main(String[] args) {
+        String s = "ab";
+        int n = 0;
+        n = s.length;
+        System.out.println(n);
+    }
+}
+=== 5 Bug nocompile | misspelled variable
+class Main {
+    public static void main(String[] args) {
+        int counter = 2;
+
+        System.out.println(conter);
+    }
+}
+=== 4 Bug nocompile | code after return
+class Main {
+    static int f(int x) {
+        x++;
+        return x;
+        System.out.println(x);
+    }
+    public static void main(String[] args) { f(1); }
+}
+=== 2 Bug crash | recursion without an end
+class Main {
+    static int sum(int n) {
+        return n + sum(n - 1);
+    }
+    public static void main(String[] args) {
+        System.out.println(sum(4));
+    }
+}
+=== 7 Warning prints:[] | nextLine after nextInt
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        int n = in.nextInt();
+        int m = 1;
+        String name = in.nextLine();
+        System.out.println("[" + name + "]");
+    }
+}
+=== 5 Bug crash | wrong type in printf
+class Main {
+    public static void main(String[] args) {
+        double x = 1.5;
+
+        System.out.printf("%d", x);
+    }
+}
+=== 5 Warning prints:0 | constructor that sets its own parameter
+class Main {
+    int size;
+
+    Main(int size) {
+        size = size;
+    }
+    public static void main(String[] args) {
+        System.out.println(new Main(4).size);
+    }
+}

@@ -1,0 +1,469 @@
+Each case starts with === line label effect | name. The effect is what really happens: nocompile, crash, hang, unsafe (memory checker), warned (by g++), or the text that it prints.
+=== 7 Warning prints:inf | your example, division by a zero double
+#include <iostream>
+#include <cmath>
+using namespace std;
+int main() {
+    double x = 0.5;
+    double y = 0;
+    double z = x/y;
+    cout << z << endl;
+    return 0;
+}
+=== 6 Bug crash | division by a zero int
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 5;
+    int b = 0;
+    cout << a / b;
+}
+=== 6 Bug crash | remainder of zero
+#include <iostream>
+using namespace std;
+int main() {
+    int n = 10;
+    int k = 3 - 3;
+    cout << n % k;
+}
+=== 6 Bug crash | loop variable starts at zero
+#include <iostream>
+using namespace std;
+int main() {
+    int n = 10, count = 0;
+    for (int i = 0; i <= n; i++) {
+        if (n % i == 0) count++;
+    }
+    cout << count;
+}
+=== 5 Warning prints:2 | whole number division stored in a double
+#include <iostream>
+using namespace std;
+int main() {
+    int sum = 5, count = 2;
+    double average = sum / count;
+    cout << average;
+}
+=== 5 Warning prints:0 | 5 / 9 in a formula
+#include <iostream>
+using namespace std;
+int main() {
+    double f = 100;
+    double c = 5 / 9 * (f - 32);
+    cout << c;
+}
+=== 5 Warning prints:0 | half as 1 / 2
+#include <iostream>
+using namespace std;
+int main() {
+    double base = 3, height = 4;
+    cout << (1 / 2) * base * height;
+}
+=== 5 Warning hang | assignment as a loop condition
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 5;
+    while (x = 5) {
+        x--;
+    }
+}
+=== 5 Warning prints:big | assignment in an if
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 1;
+    if (x = 5) cout << "big";
+}
+=== 5 Warning prints:adult | semicolon after if
+#include <iostream>
+using namespace std;
+int main() {
+    int age = 10;
+    if (age >= 18); {
+        cout << "adult";
+    }
+}
+=== 5 Warning prints:done | semicolon after for
+#include <iostream>
+using namespace std;
+int main() {
+    int i;
+    for (i = 0; i < 3; i++);
+    {
+        cout << "done";
+    }
+}
+=== 5 Bug hang | semicolon after while
+#include <iostream>
+using namespace std;
+int main() {
+    int i = 0;
+    while (i < 3); {
+        cout << i;
+        i++;
+    }
+}
+=== 4 Warning warned | sum without a starting value
+#include <iostream>
+using namespace std;
+int main() {
+    int sum;
+    for (int i = 0; i < 5; i++) {
+        sum += i;
+    }
+    cout << sum;
+}
+=== 5 Warning warned | vector sized before n is read
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    int n;
+    vector<int> a(n);
+    cin >> n;
+    cout << a.size();
+}
+=== 6 Bug unsafe | loop one past an array
+#include <iostream>
+using namespace std;
+int main() {
+    int a[5] = {1, 2, 3, 4, 5}, sum = 0;
+    for (int i = 0; i <= 5; i++) {
+        sum += a[i];
+    }
+    cout << sum;
+}
+=== 7 Bug unsafe | loop one past a vector
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    vector<int> v = {1, 2, 3};
+    for (int i = 0; i <= v.size(); i++) {
+        cout << v[i];
+    }
+}
+=== 8 Bug unsafe | next item on the last pass
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    int n = 4;
+    vector<int> v(n);
+    for (int i = 0; i < n; i++) {
+        if (v[i] > v[i + 1]) cout << i;
+    }
+}
+=== 7 Bug unsafe | item before the first
+#include <iostream>
+using namespace std;
+int main() {
+    int n = 4;
+    int a[4] = {1, 2, 3, 4};
+    for (int i = 0; i < n; i++) {
+        if (a[i] < a[i - 1]) cout << i;
+    }
+}
+=== 5 Bug unsafe | fixed index past the end
+#include <iostream>
+using namespace std;
+int main() {
+    int a[3] = {1, 2, 3};
+    cout << a[3];
+}
+=== 6 Bug unsafe | empty vector
+#include <vector>
+using namespace std;
+int main() {
+    vector<int> v;
+    int n = 3;
+    v[0] = n;
+}
+=== 3 Bug unsafe | function without a return
+#include <iostream>
+using namespace std;
+int square(int x) {
+    int result = x * x;
+}
+int main() {
+    cout << square(3);
+}
+=== 6 Warning prints:in range | chained comparison
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 50;
+
+    if (1 < x < 10) cout << "in range";
+}
+=== 5 Warning prints:yes | or with a bare number
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 7;
+    if (x == 1 || 2) cout << "yes";
+}
+=== 5 Warning prints:no | equal to 0.3
+#include <iostream>
+using namespace std;
+int main() {
+    double x = 0.1 + 0.2;
+    if (x == 0.3) cout << "yes"; else cout << "no";
+}
+=== 5 Warning prints:8 | power with a caret
+#include <iostream>
+using namespace std;
+int main() {
+    int n = 10;
+    int p = 2 ^ n;
+    cout << p;
+}
+=== 4 Warning warned | too large for an int
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 3000000000;
+    cout << x;
+    int y = 2147483647 + 1;
+}
+=== 5 Warning warned | INT_MAX plus one
+#include <iostream>
+#include <climits>
+using namespace std;
+int main() {
+    long long x = INT_MAX + 1;
+    cout << x;
+}
+=== 6 Warning unsafe | factorial in an int
+#include <iostream>
+using namespace std;
+int main() {
+    int n = 20, f = 1;
+    for (int i = 1; i <= n; i++) {
+        f *= i;
+    }
+    cout << f;
+}
+=== 5 Bug hang | loop variable never changes
+#include <iostream>
+using namespace std;
+int main() {
+    int i = 0;
+    while (i < 5) {
+        cout << i;
+    }
+}
+=== 4 Bug prints:0 | loop counts the wrong way
+#include <iostream>
+using namespace std;
+int main() {
+    for (int i = 10; i > 0; i++) {
+        cout << 0; exit(0);
+    }
+}
+=== 6 Bug unsafe | unsigned countdown
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    vector<int> v = {1, 2, 3};
+    for (size_t i = v.size() - 1; i >= 0; i--) {
+        cout << v[i];
+    }
+}
+=== 7 Bug hang | binary search that stops shrinking
+#include <iostream>
+#include <vector>
+using namespace std;
+int main() {
+    vector<int> v = {1, 3, 5};
+    int lo = 0, hi = 2, target = 5;
+    while (lo < hi) {
+        int mid = (lo + hi) / 2;
+        if (v[mid] <= target) lo = mid;
+        else hi = mid - 1;
+    }
+    cout << lo;
+}
+=== 3 Bug crash | recursion without an end
+#include <iostream>
+using namespace std;
+long long fact(int n) {
+    return n * fact(n - 1);
+}
+int main() {
+    cout << fact(5);
+}
+=== 5 Warning prints:3 | compares instead of storing
+#include <iostream>
+using namespace std;
+int main() {
+    int x = 3;
+    x == 5;
+    cout << x;
+}
+=== 5 Warning prints:2 2 | swap without a third variable
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 1, b = 2;
+    a = b;
+    b = a;
+    cout << a << " " << b;
+}
+=== 6 Warning prints:onetwo | missing break in a switch
+#include <iostream>
+using namespace std;
+int main() {
+    int day = 1;
+    switch (day) {
+        case 1:
+            cout << "one";
+        case 2:
+            cout << "two";
+            break;
+        default:
+            cout << "other";
+    }
+}
+=== 5 Warning prints:nan | square root of a negative number
+#include <iostream>
+#include <cmath>
+using namespace std;
+int main() {
+    double r = sqrt(-4);
+    cout << r;
+}
+=== 6 Warning prints:16843009 | memset with 1
+#include <iostream>
+#include <cstring>
+using namespace std;
+int main() {
+    int a[10];
+    memset(a, 1, sizeof(a));
+    cout << a[0];
+}
+=== 4 Warning warned | comma in cin
+#include <iostream>
+using namespace std;
+int main() {
+    int a = 0, b; cin >> a, b;
+    cout << a + b;
+}
+=== 6 Bug crash | scanf without an address
+#include <cstdio>
+int main() {
+    int n = 0;
+
+
+    scanf("%d", n);
+    printf("%d", n);
+}
+=== 4 Warning prints:0. | printf with the wrong type
+#include <cstdio>
+int main() {
+    double x = 0.5; int n = 3;
+    printf("%f", n);
+}
+=== 3 Bug nocompile | no namespace
+#include <iostream>
+int main() {
+    cout << 1;
+}
+=== 3 Bug nocompile | no iostream
+using namespace std;
+int main() {
+    cout << 1;
+}
+=== 6 Bug nocompile | misspelled variable
+#include <iostream>
+using namespace std;
+int main() {
+    int total = 5;
+    int n = 3;
+    cout << totl + n;
+}
+=== 4 Bug nocompile | function defined further down
+#include <iostream>
+using namespace std;
+int main() {
+    cout << twice(4);
+}
+int twice(int x) { return 2 * x; }
+=== 5 Bug nocompile | too few values for a function
+#include <iostream>
+using namespace std;
+int add(int a, int b) { return a + b; }
+int main() {
+    cout << add(4);
+}
+=== 6 Bug unsafe | null pointer
+#include <iostream>
+using namespace std;
+int main() {
+    int *p = nullptr;
+
+    cout << *p;
+}
+=== 6 Bug unsafe | erase while looping
+#include <iostream>
+#include <set>
+using namespace std;
+int main() {
+    set<int> s = {1, 2, 3, 4};
+    for (int x : s) {
+        if (x % 2 == 0) s.erase(x);
+    }
+}
+=== 5 Warning prints:pass | missing braces
+#include <iostream>
+using namespace std;
+int main() {
+    int grade = 10;
+    if (grade > 50)
+        cout << "well done ";
+        cout << "pass";
+}
+=== 5 Warning prints:never | always true with !=
+#include <iostream>
+using namespace std;
+int main() {
+    char c = 'a'; int x = 1;
+    if (x != 1 || x != 2) cout << "never";
+}
+=== 6 Bug nocompile | character compared with text
+#include <iostream>
+using namespace std;
+int main() {
+    char c = 'a';
+
+    if (c == "a") cout << "yes";
+}
+=== 8 Warning prints:[] | getline after cin
+#include <iostream>
+#include <string>
+using namespace std;
+int main() {
+    int n;
+    string name;
+    cin >> n;
+    getline(cin, name);
+    cout << "[" << name << "]";
+}
+=== 4 Warning crash | array too large for a local variable
+#include <iostream>
+using namespace std;
+int main() {
+    int a[10000000];
+    for (int i = 0; i < 10000000; i++) a[i] = i;
+    cout << a[5];
+}
+=== 5 Warning prints:0 | loop that never runs
+#include <iostream>
+using namespace std;
+int main() {
+    int count = 0;
+    for (int i = 10; i < 5; i++) count++;
+    cout << count;
+}
