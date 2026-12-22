@@ -30,7 +30,7 @@ guardrails. `npm run compile` checks the types and builds `dist/`.
 
 ## Make a .vsix
 
-Run `npm run package`. It builds everything and creates `chesscode-review-1.0.0.vsix`. To try it,
+Run `npm run package`. It builds everything and creates `chesscode-review-vscode-<version>.vsix`. To try it,
 choose **... > Install from VSIX** in VS Code's Extensions view.
 
 ## Publish to the Marketplace
